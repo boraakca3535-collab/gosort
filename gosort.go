@@ -1,5 +1,5 @@
 // Bora Akca 241ADB117
-// Resources used: Tour of Go (go.dev/tour), Claude AI (link: LINK)
+// Resources used: Tour of Go (go.dev/tour), Claude AI (link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae)
 
 package main
 
@@ -56,7 +56,7 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
-// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+// AI (Claude): prompt "help me do this lab step by step" Link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae
 //
 //	I used the code from Claude for this function.
 func MergeTwo(a, b []int) []int {
@@ -77,7 +77,7 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
-// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+// AI (Claude): prompt "help me do this lab step by step" Link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae
 //
 //	I used the code from Claude for this function.
 func MergeAll(chunks [][]int) []int {
@@ -90,7 +90,7 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
-// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+// AI (Claude): prompt "help me do this lab step by step" Link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae
 //
 //	I used the code from Claude for this function.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
@@ -108,7 +108,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
-// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+// AI (Claude): prompt "help me do this lab step by step" Link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae
 //
 //	I used the code from Claude for this function.
 func ConcurrentSort(nums []int) []int {
@@ -120,7 +120,7 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
-// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+// AI (Claude): prompt "help me do this lab step by step" Link: https://claude.ai/share/38da4192-2e56-4aca-a8ed-49ef2bc5cfae
 //
 //	I used the code from Claude for this function.
 func ParseNumbers(text string) ([]int, error) {
