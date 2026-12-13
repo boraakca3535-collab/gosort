@@ -2,7 +2,13 @@
 // Resources used: Tour of Go (go.dev/tour), Claude AI (link: LINK)
 
 package main
-import "sync"
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -51,7 +57,8 @@ func SplitChunks(nums []int, k int) [][]int {
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 // AI (Claude): prompt "help me do this lab step by step" Link: LINK
-//   I used the code from Claude for this function.
+//
+//	I used the code from Claude for this function.
 func MergeTwo(a, b []int) []int {
 	result := []int{}
 	i, j := 0, 0
@@ -71,7 +78,8 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 // AI (Claude): prompt "help me do this lab step by step" Link: LINK
-//   I used the code from Claude for this function.
+//
+//	I used the code from Claude for this function.
 func MergeAll(chunks [][]int) []int {
 	result := []int{}
 	for _, chunk := range chunks {
@@ -83,7 +91,8 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 // AI (Claude): prompt "help me do this lab step by step" Link: LINK
-//   I used the code from Claude for this function.
+//
+//	I used the code from Claude for this function.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -100,7 +109,8 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 // AI (Claude): prompt "help me do this lab step by step" Link: LINK
-//   I used the code from Claude for this function.
+//
+//	I used the code from Claude for this function.
 func ConcurrentSort(nums []int) []int {
 	k := ChunkCount(len(nums))
 	chunks := SplitChunks(nums, k)
@@ -110,7 +120,22 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+// AI (Claude): prompt "help me do this lab step by step" Link: LINK
+//
+//	I used the code from Claude for this function.
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	nums := []int{}
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
