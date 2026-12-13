@@ -29,9 +29,23 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// AI (Claude): prompt "help me do this lab step by step", link on line 2
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	chunks := [][]int{}
+	size := len(nums) / k
+	extra := len(nums) % k
+	start := 0
+	for i := 0; i < k; i++ {
+		end := start + size
+		if i < extra {
+			end++
+		}
+		chunk := []int{}
+		chunk = append(chunk, nums[start:end]...)
+		chunks = append(chunks, chunk)
+		start = end
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
